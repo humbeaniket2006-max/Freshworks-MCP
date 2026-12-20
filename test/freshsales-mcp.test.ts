@@ -1003,7 +1003,7 @@ describe("contact tools", () => {
   it("builds contact status lookup from the selector endpoint", async () => {
     const get = vi.fn(async <T>(path: string) => {
       if (path === "api/selector/contact_statuses") {
-        return { contact_statuses: [{ id: "402002304551", name: "CC Qualified" }] } as T;
+        return { contact_statuses: [{ id: "1000000005", name: "CC Qualified" }] } as T;
       }
 
       return {} as T;
@@ -1013,7 +1013,7 @@ describe("contact tools", () => {
     const lookup = await fetchContactStatusLookup(ctx);
 
     expect(lookup.sourcePath).toBe("api/selector/contact_statuses");
-    expect(lookup.idToName.get("402002304551")).toBe("CC Qualified");
+    expect(lookup.idToName.get("1000000005")).toBe("CC Qualified");
   });
 
   it("filters contact status by raw ID when using a UI label like status", async () => {
@@ -1072,7 +1072,7 @@ describe("contact tools", () => {
       }
 
       if (path === "api/selector/contact_statuses") {
-        return { contact_statuses: [{ id: "402002304551", name: "CC Qualified" }, { id: 20, name: "New" }] } as T;
+        return { contact_statuses: [{ id: "1000000005", name: "CC Qualified" }, { id: 20, name: "New" }] } as T;
       }
 
       if (path === "api/contacts/filters") {
@@ -1085,7 +1085,7 @@ describe("contact tools", () => {
           {
             id: 1,
             display_name: "Bhavesh",
-            contact_status_id: "402002304551"
+            contact_status_id: "1000000005"
           },
           {
             id: 2,
@@ -1118,7 +1118,7 @@ describe("contact tools", () => {
         id: 1,
         display_name: "Bhavesh",
         status: "CC Qualified",
-        contact_status_id: "402002304551"
+        contact_status_id: "1000000005"
       }],
       filters_applied: {
         filter_api_field: "contact_status_id",
@@ -1417,32 +1417,32 @@ describe("deal tools", () => {
               name: "deal_pipeline_id",
               label: "Pipeline",
               type: "dropdown",
-              choices: [{ id: 402000244153, value: "Hexalog - Pipeline" }]
+              choices: [{ id: 1000000001, value: "Sales Pipeline" }]
             },
             {
               name: "deal_stage_id",
               label: "Deal stage",
               type: "dropdown",
-              choices: [{ id: 402001711624, value: "Qualification" }]
+              choices: [{ id: 1000000002, value: "Qualification" }]
             },
             {
               name: "lead_source_id",
               label: "Source",
               type: "dropdown",
-              choices: [{ id: 402003408927, value: "Email" }]
+              choices: [{ id: 1000000003, value: "Email" }]
             }
           ]
         } as T;
       }
 
-      if (path === "api/deals/402012131080") {
+      if (path === "api/deals/1000000004") {
         return {
           deal: {
-            id: 402012131080,
-            name: "Ecomine",
-            deal_pipeline_id: 402000244153,
-            deal_stage_id: 402001711624,
-            lead_source_id: 402003408927
+            id: 1000000004,
+            name: "Example Deal",
+            deal_pipeline_id: 1000000001,
+            deal_stage_id: 1000000002,
+            lead_source_id: 1000000003
           }
         } as T;
       }
@@ -1450,7 +1450,7 @@ describe("deal tools", () => {
       return { deal: {} } as T;
     });
     const post = vi.fn(async <T>() => ({
-      deals: [{ id: 402012131080, name: "Ecomine" }],
+      deals: [{ id: 1000000004, name: "Example Deal" }],
       meta: { total: 29 }
     }) as T);
     const ctx = makeContext({
@@ -1463,7 +1463,7 @@ describe("deal tools", () => {
     const propose = await runTool(queryRecordsTool, {
       entity: "deals",
       filters: [
-        { field: "deal_pipeline_id", operator: "is", value: "Hexalog - Pipeline" },
+        { field: "deal_pipeline_id", operator: "is", value: "Sales Pipeline" },
         { field: "deal_stage_id", operator: "is", value: "Qualification" }
       ],
       fields: ["lead_source_id", "deal_stage_id", "deal_pipeline_id"],
@@ -1479,22 +1479,22 @@ describe("deal tools", () => {
     expect(post).toHaveBeenCalledWith("api/filtered_search/deal", {
       body: {
         filter_rule: [
-          { attribute: "deal_pipeline_id", operator: "is_in", value: "402000244153" },
-          { attribute: "deal_stage_id", operator: "is_in", value: "402001711624" }
+          { attribute: "deal_pipeline_id", operator: "is_in", value: "1000000001" },
+          { attribute: "deal_stage_id", operator: "is_in", value: "1000000002" }
         ],
         page: 1,
         per_page: 1
       }
     });
-    expect(get).toHaveBeenCalledWith("api/deals/402012131080", {
+    expect(get).toHaveBeenCalledWith("api/deals/1000000004", {
       query: { include: "source,deal_stage" }
     });
     expect(approve.payload).toMatchObject({
       records: [{
-        id: 402012131080,
+        id: 1000000004,
         lead_source_id: "Email",
         deal_stage_id: "Qualification",
-        deal_pipeline_id: "Hexalog - Pipeline"
+        deal_pipeline_id: "Sales Pipeline"
       }],
       total: 29
     });
@@ -1511,19 +1511,19 @@ describe("deal tools", () => {
               name: "deal_pipeline_id",
               label: "Pipeline",
               type: "dropdown",
-              choices: [{ id: 402000244153, value: "Hexalog - Pipeline" }]
+              choices: [{ id: 1000000001, value: "Sales Pipeline" }]
             },
             {
               name: "deal_stage_id",
               label: "Deal stage",
               type: "dropdown",
-              choices: [{ id: 402001711624, value: "Qualification" }]
+              choices: [{ id: 1000000002, value: "Qualification" }]
             },
             {
               name: "lead_source_id",
               label: "Source",
               type: "dropdown",
-              choices: [{ id: 402003408927, value: "Email" }]
+              choices: [{ id: 1000000003, value: "Email" }]
             }
           ]
         } as T;
@@ -1531,27 +1531,27 @@ describe("deal tools", () => {
 
       return {
         deal: {
-          id: 402012131080,
-          name: "Ecomine",
+          id: 1000000004,
+          name: "Example Deal",
           amount: "1200",
-          deal_pipeline_id: 402000244153,
-          deal_stage_id: 402001711624,
-          lead_source_id: 402003408927
+          deal_pipeline_id: 1000000001,
+          deal_stage_id: 1000000002,
+          lead_source_id: 1000000003
         }
       } as T;
     });
     const ctx = makeContext({ freshsales: { get: get as unknown as FreshsalesClientLike["get"] } });
 
-    const propose = await runTool(getDealTool, { id: "402012131080" }, ctx);
+    const propose = await runTool(getDealTool, { id: "1000000004" }, ctx);
     const approve = await runTool(getDealTool, { approved: true, request_id: requestIdFrom(propose) }, ctx);
 
     expect(approve.isError).toBe(false);
     expect(approve.payload).toMatchObject({
       data: {
-        id: 402012131080,
+        id: 1000000004,
         lead_source_id: "Email",
         deal_stage_id: "Qualification",
-        deal_pipeline_id: "Hexalog - Pipeline"
+        deal_pipeline_id: "Sales Pipeline"
       }
     });
   });
