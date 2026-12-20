@@ -1417,7 +1417,7 @@ describe("deal tools", () => {
               name: "deal_pipeline_id",
               label: "Pipeline",
               type: "dropdown",
-              choices: [{ id: 402000244153, value: "Hexalog - Pipeline" }]
+              choices: [{ id: 1000000001, value: "Sales Pipeline" }]
             },
             {
               name: "deal_stage_id",
@@ -1440,7 +1440,7 @@ describe("deal tools", () => {
           deal: {
             id: 402012131080,
             name: "Ecomine",
-            deal_pipeline_id: 402000244153,
+            deal_pipeline_id: 1000000001,
             deal_stage_id: 402001711624,
             lead_source_id: 402003408927
           }
@@ -1463,7 +1463,7 @@ describe("deal tools", () => {
     const propose = await runTool(queryRecordsTool, {
       entity: "deals",
       filters: [
-        { field: "deal_pipeline_id", operator: "is", value: "Hexalog - Pipeline" },
+        { field: "deal_pipeline_id", operator: "is", value: "Sales Pipeline" },
         { field: "deal_stage_id", operator: "is", value: "Qualification" }
       ],
       fields: ["lead_source_id", "deal_stage_id", "deal_pipeline_id"],
@@ -1479,7 +1479,7 @@ describe("deal tools", () => {
     expect(post).toHaveBeenCalledWith("api/filtered_search/deal", {
       body: {
         filter_rule: [
-          { attribute: "deal_pipeline_id", operator: "is_in", value: "402000244153" },
+          { attribute: "deal_pipeline_id", operator: "is_in", value: "1000000001" },
           { attribute: "deal_stage_id", operator: "is_in", value: "402001711624" }
         ],
         page: 1,
@@ -1494,7 +1494,7 @@ describe("deal tools", () => {
         id: 402012131080,
         lead_source_id: "Email",
         deal_stage_id: "Qualification",
-        deal_pipeline_id: "Hexalog - Pipeline"
+        deal_pipeline_id: "Sales Pipeline"
       }],
       total: 29
     });
@@ -1511,7 +1511,7 @@ describe("deal tools", () => {
               name: "deal_pipeline_id",
               label: "Pipeline",
               type: "dropdown",
-              choices: [{ id: 402000244153, value: "Hexalog - Pipeline" }]
+              choices: [{ id: 1000000001, value: "Sales Pipeline" }]
             },
             {
               name: "deal_stage_id",
@@ -1534,7 +1534,7 @@ describe("deal tools", () => {
           id: 402012131080,
           name: "Ecomine",
           amount: "1200",
-          deal_pipeline_id: 402000244153,
+          deal_pipeline_id: 1000000001,
           deal_stage_id: 402001711624,
           lead_source_id: 402003408927
         }
@@ -1551,7 +1551,7 @@ describe("deal tools", () => {
         id: 402012131080,
         lead_source_id: "Email",
         deal_stage_id: "Qualification",
-        deal_pipeline_id: "Hexalog - Pipeline"
+        deal_pipeline_id: "Sales Pipeline"
       }
     });
   });
